@@ -1,0 +1,24 @@
+[project]
+name = "anomaly-detection-for-transactions"
+version = "0.0.0"
+description = "Transaction anomaly detection: placeholder, nothing run yet."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.12"
+# Planned dependencies. Not yet locked: versions will be pinned when the first stage runs.
+dependencies = [
+    "scikit-learn",
+    "pyod",
+    "xgboost",
+    "shap",
+    "pandas",
+    "openml",
+    "pytest",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/anomaly_detection_for_transactions"]
