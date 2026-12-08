@@ -1,0 +1,162 @@
+{
+  "capacity_per_shift": 50,
+  "queue": "combined",
+  "examples": [
+    {
+      "test_row": 51162,
+      "hours_since_start": 42.2,
+      "shift": 10,
+      "queue_position": 1,
+      "combined_score": 0.9983,
+      "actual": "fraud",
+      "reasons": [
+        {
+          "feature": "V14",
+          "value": -8.76069451926062,
+          "contribution_log_odds": 6.653,
+          "sentence": "Hidden component V14 is -8.76, lower than 99.9% of normal transactions (the middle 90% of normal ones lie between -1.20 and 1.40)."
+        },
+        {
+          "feature": "V10",
+          "value": -3.99178463209724,
+          "contribution_log_odds": 1.729,
+          "sentence": "Hidden component V10 is -3.99, lower than 99.9% of normal transactions (the middle 90% of normal ones lie between -1.33 and 1.45)."
+        },
+        {
+          "feature": "V4",
+          "value": 3.6017196361428,
+          "contribution_log_odds": 1.582,
+          "sentence": "Hidden component V4 is 3.60, higher than 99.3% of normal transactions (the middle 90% of normal ones lie between -2.05 and 2.41)."
+        }
+      ]
+    },
+    {
+      "test_row": 66172,
+      "hours_since_start": 44.07,
+      "shift": 11,
+      "queue_position": 2,
+      "combined_score": 0.9979,
+      "actual": "fraud",
+      "reasons": [
+        {
+          "feature": "V14",
+          "value": -4.56600986017187,
+          "contribution_log_odds": 6.461,
+          "sentence": "Hidden component V14 is -4.57, lower than 99.9% of normal transactions (the middle 90% of normal ones lie between -1.20 and 1.40)."
+        },
+        {
+          "feature": "V10",
+          "value": -3.27256917385192,
+          "contribution_log_odds": 1.866,
+          "sentence": "Hidden component V10 is -3.27, lower than 99.9% of normal transactions (the middle 90% of normal ones lie between -1.33 and 1.45)."
+        },
+        {
+          "feature": "V4",
+          "value": 5.104798647287,
+          "contribution_log_odds": 1.636,
+          "sentence": "Hidden component V4 is 5.10, higher than 99.9% of normal transactions (the middle 90% of normal ones lie between -2.05 and 2.41)."
+        }
+      ]
+    },
+    {
+      "test_row": 23753,
+      "hours_since_start": 38.97,
+      "shift": 9,
+      "queue_position": 1,
+      "combined_score": 0.9978,
+      "actual": "fraud",
+      "reasons": [
+        {
+          "feature": "V14",
+          "value": -4.35043446756499,
+          "contribution_log_odds": 7.165,
+          "sentence": "Hidden component V14 is -4.35, lower than 99.8% of normal transactions (the middle 90% of normal ones lie between -1.20 and 1.40)."
+        },
+        {
+          "feature": "V10",
+          "value": -5.11297108805175,
+          "contribution_log_odds": 1.978,
+          "sentence": "Hidden component V10 is -5.11, lower than 99.9% of normal transactions (the middle 90% of normal ones lie between -1.33 and 1.45)."
+        },
+        {
+          "feature": "V4",
+          "value": 2.50200470213773,
+          "contribution_log_odds": 1.617,
+          "sentence": "Hidden component V4 is 2.50, higher than 96% of normal transactions (the middle 90% of normal ones lie between -2.05 and 2.41)."
+        }
+      ]
+    },
+    {
+      "test_row": 82540,
+      "hours_since_start": 46.17,
+      "shift": 11,
+      "queue_position": 1,
+      "combined_score": 0.9992,
+      "actual": "not fraud",
+      "reasons": [
+        {
+          "feature": "V14",
+          "value": -6.79594155719079,
+          "contribution_log_odds": 5.939,
+          "sentence": "Hidden component V14 is -6.80, lower than 99.9% of normal transactions (the middle 90% of normal ones lie between -1.20 and 1.40)."
+        },
+        {
+          "feature": "V10",
+          "value": -12.0054867807373,
+          "contribution_log_odds": 1.737,
+          "sentence": "Hidden component V10 is -12.01, lower than 99.9% of normal transactions (the middle 90% of normal ones lie between -1.33 and 1.45)."
+        },
+        {
+          "feature": "V4",
+          "value": 15.3041839851875,
+          "contribution_log_odds": 1.295,
+          "sentence": "Hidden component V4 is 15.30, higher than 99.9% of normal transactions (the middle 90% of normal ones lie between -2.05 and 2.41)."
+        }
+      ]
+    },
+    {
+      "test_row": 52443,
+      "hours_since_start": 42.35,
+      "shift": 10,
+      "queue_position": 2,
+      "combined_score": 0.9975,
+      "actual": "not fraud",
+      "reasons": [
+        {
+          "feature": "V14",
+          "value": -2.88978423548575,
+          "contribution_log_odds": 2.421,
+          "sentence": "Hidden component V14 is -2.89, lower than 99% of normal transactions (the middle 90% of normal ones lie between -1.20 and 1.40)."
+        },
+        {
+          "feature": "V4",
+          "value": 8.22548346528727,
+          "contribution_log_odds": 1.64,
+          "sentence": "Hidden component V4 is 8.23, higher than 99.9% of normal transactions (the middle 90% of normal ones lie between -2.05 and 2.41)."
+        },
+        {
+          "feature": "V12",
+          "value": -1.67146271897762,
+          "contribution_log_odds": 0.751,
+          "sentence": "Hidden component V12 is -1.67, lower than 93% of normal transactions (the middle 90% of normal ones lie between -2.04 and 1.29)."
+        }
+      ]
+    }
+  ],
+  "top3_feature_counts": {
+    "flagged": 150,
+    "counts": {
+      "V14": 143,
+      "V4": 125,
+      "V10": 85,
+      "V12": 44,
+      "V20": 36,
+      "V22": 5,
+      "V17": 3,
+      "Amount": 3,
+      "V8": 2,
+      "V3": 2,
+      "V7": 2
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{'train': {'transactions': 150521, 'frauds': 293, 'fraud_rate': 0.0019465722390895623, 'hours': [0.0, 26.0]}, 'valid': {'transactions': 41710, 'frauds': 84, 'fraud_rate': 0.00201390553824023, 'hours': [26.0, 36.0]}, 'test': {'transactions': 92576, 'frauds': 115, 'fraud_rate': 0.0012422226062910474, 'hours': [36.0, 48.0]}}
+STAGE prepare_data 1 s
+{'isolation_forest_fit_and_score_s': 1.1, 'ecod_fit_and_score_s': 4.6}
+STAGE baseline 11 s
+best iteration 256 valid AP 0.8302021601429139
+STAGE train 7 s
+amount      AP 0.002  caught 0/115  precision 0.000
+iforest     AP 0.037  caught 1/115  precision 0.007
+iforest_pca AP 0.035  caught 2/115  precision 0.013
+ecod        AP 0.058  caught 2/115  precision 0.013
+lgbm        AP 0.781  caught 87/115  precision 0.580
+combined    AP 0.410  caught 60/115  precision 0.400
+combined3   AP 0.334  caught 55/115  precision 0.367
+reserve     AP -  caught 85/115  precision 0.567
+STAGE evaluate 4 s

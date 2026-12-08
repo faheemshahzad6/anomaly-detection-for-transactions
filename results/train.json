@@ -1,0 +1,35 @@
+{
+  "params": {
+    "objective": "binary",
+    "learning_rate": 0.03,
+    "num_leaves": 15,
+    "min_child_samples": 50,
+    "feature_fraction": 0.8,
+    "bagging_fraction": 0.8,
+    "bagging_freq": 1,
+    "lambda_l2": 1.0,
+    "seed": 7,
+    "deterministic": true,
+    "verbose": -1
+  },
+  "best_iteration": 256,
+  "rounds_run": 356,
+  "valid_ap_at_best": 0.8302021601429139,
+  "valid_ap_first_round": 0.5495810651220503,
+  "train_transactions": 150521,
+  "train_frauds": 293,
+  "seconds": 3.4,
+  "environment": {
+    "python": "3.12.16",
+    "machine": "arm64",
+    "threads": 4,
+    "smoke": false,
+    "packages": {
+      "scikit-learn": "1.9.1",
+      "lightgbm": "4.7.0",
+      "pyod": "3.6.9",
+      "numpy": "2.5.5",
+      "pandas": "3.1.2"
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "dataset": "OpenML 1597 (creditcard), 284,807 card transactions over two days in September 2013",
+  "file_sha256": "fdaf12730dc1fc426f318b71349f24f5c5fd00aa1152940be7e7509ae3d89d2a",
+  "split_hours": {
+    "train_end": 26.0,
+    "valid_end": 36.0
+  },
+  "all": {
+    "transactions": 284807,
+    "frauds": 492,
+    "fraud_rate": 0.001727485630620034,
+    "hours": [
+      0.0,
+      48.0
+    ]
+  },
+  "train": {
+    "transactions": 150521,
+    "frauds": 293,
+    "fraud_rate": 0.0019465722390895623,
+    "hours": [
+      0.0,
+      26.0
+    ]
+  },
+  "valid": {
+    "transactions": 41710,
+    "frauds": 84,
+    "fraud_rate": 0.00201390553824023,
+    "hours": [
+      26.0,
+      36.0
+    ]
+  },
+  "test": {
+    "transactions": 92576,
+    "frauds": 115,
+    "fraud_rate": 0.0012422226062910474,
+    "hours": [
+      36.0,
+      48.0
+    ]
+  },
+  "seconds": 0.2,
+  "environment": {
+    "python": "3.12.16",
+    "machine": "arm64",
+    "threads": 4,
+    "smoke": false,
+    "packages": {
+      "scikit-learn": "1.9.1",
+      "lightgbm": "4.7.0",
+      "pyod": "3.6.9",
+      "numpy": "2.5.5",
+      "pandas": "3.1.2"
+    }
+  }
+}

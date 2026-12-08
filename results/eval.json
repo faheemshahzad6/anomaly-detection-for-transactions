@@ -1,0 +1,1015 @@
+{
+  "shift_hours": 4.0,
+  "capacities_per_shift": [
+    10,
+    25,
+    50,
+    100
+  ],
+  "main_capacity_per_shift": 50,
+  "valid": {
+    "transactions": 41710,
+    "frauds": 84,
+    "shifts": 3,
+    "random_expected_precision": 0.00201390553824023,
+    "scorers": {
+      "amount": {
+        "label": "Amount rule (largest amounts first)",
+        "average_precision": 0.002131502125769234,
+        "queues": [
+          {
+            "capacity_per_shift": 10,
+            "flagged": 30,
+            "frauds_caught": 0,
+            "frauds_total": 84,
+            "precision": 0.0,
+            "recall": 0.0,
+            "recall_ci95": [
+              0.0,
+              0.043733265332143306
+            ]
+          },
+          {
+            "capacity_per_shift": 25,
+            "flagged": 75,
+            "frauds_caught": 0,
+            "frauds_total": 84,
+            "precision": 0.0,
+            "recall": 0.0,
+            "recall_ci95": [
+              0.0,
+              0.043733265332143306
+            ]
+          },
+          {
+            "capacity_per_shift": 50,
+            "flagged": 150,
+            "frauds_caught": 1,
+            "frauds_total": 84,
+            "precision": 0.006666666666666667,
+            "recall": 0.011904761904761904,
+            "recall_ci95": [
+              0.002104528901587875,
+              0.06439699201788535
+            ]
+          },
+          {
+            "capacity_per_shift": 100,
+            "flagged": 300,
+            "frauds_caught": 2,
+            "frauds_total": 84,
+            "precision": 0.006666666666666667,
+            "recall": 0.023809523809523808,
+            "recall_ci95": [
+              0.006553765293517748,
+              0.0827160112132854
+            ]
+          }
+        ]
+      },
+      "iforest": {
+        "label": "Isolation forest (no labels)",
+        "average_precision": 0.3922181366701261,
+        "queues": [
+          {
+            "capacity_per_shift": 10,
+            "flagged": 30,
+            "frauds_caught": 13,
+            "frauds_total": 84,
+            "precision": 0.43333333333333335,
+            "recall": 0.15476190476190477,
+            "recall_ci95": [
+              0.09273222805420128,
+              0.24698835991323098
+            ]
+          },
+          {
+            "capacity_per_shift": 25,
+            "flagged": 75,
+            "frauds_caught": 33,
+            "frauds_total": 84,
+            "precision": 0.44,
+            "recall": 0.39285714285714285,
+            "recall_ci95": [
+              0.2953018006281275,
+              0.49978389908590315
+            ]
+          },
+          {
+            "capacity_per_shift": 50,
+            "flagged": 150,
+            "frauds_caught": 52,
+            "frauds_total": 84,
+            "precision": 0.3466666666666667,
+            "recall": 0.6190476190476191,
+            "recall_ci95": [
+              0.5121524397704628,
+              0.7155301161028366
+            ]
+          },
+          {
+            "capacity_per_shift": 100,
+            "flagged": 300,
+            "frauds_caught": 57,
+            "frauds_total": 84,
+            "precision": 0.19,
+            "recall": 0.6785714285714286,
+            "recall_ci95": [
+              0.5727836073115733,
+              0.7687402264983756
+            ]
+          }
+        ]
+      },
+      "iforest_pca": {
+        "label": "Isolation forest on the 28 components only (no labels)",
+        "average_precision": 0.40416122997966586,
+        "queues": [
+          {
+            "capacity_per_shift": 10,
+            "flagged": 30,
+            "frauds_caught": 13,
+            "frauds_total": 84,
+            "precision": 0.43333333333333335,
+            "recall": 0.15476190476190477,
+            "recall_ci95": [
+              0.09273222805420128,
+              0.24698835991323098
+            ]
+          },
+          {
+            "capacity_per_shift": 25,
+            "flagged": 75,
+            "frauds_caught": 34,
+            "frauds_total": 84,
+            "precision": 0.4533333333333333,
+            "recall": 0.40476190476190477,
+            "recall_ci95": [
+              0.3061943608400985,
+              0.511659594461262
+            ]
+          },
+          {
+            "capacity_per_shift": 50,
+            "flagged": 150,
+            "frauds_caught": 51,
+            "frauds_total": 84,
+            "precision": 0.34,
+            "recall": 0.6071428571428571,
+            "recall_ci95": [
+              0.5002161009140969,
+              0.7046981993718724
+            ]
+          },
+          {
+            "capacity_per_shift": 100,
+            "flagged": 300,
+            "frauds_caught": 58,
+            "frauds_total": 84,
+            "precision": 0.19333333333333333,
+            "recall": 0.6904761904761905,
+            "recall_ci95": [
+              0.5851099007733379,
+              0.7791821886239408
+            ]
+          }
+        ]
+      },
+      "ecod": {
+        "label": "ECOD (no labels)",
+        "average_precision": 0.42407444778956965,
+        "queues": [
+          {
+            "capacity_per_shift": 10,
+            "flagged": 30,
+            "frauds_caught": 12,
+            "frauds_total": 84,
+            "precision": 0.4,
+            "recall": 0.14285714285714285,
+            "recall_ci95": [
+              0.08364938218850576,
+              0.23330295019159658
+            ]
+          },
+          {
+            "capacity_per_shift": 25,
+            "flagged": 75,
+            "frauds_caught": 36,
+            "frauds_total": 84,
+            "precision": 0.48,
+            "recall": 0.42857142857142855,
+            "recall_ci95": [
+              0.32815806317877516,
+              0.5352324032972452
+            ]
+          },
+          {
+            "capacity_per_shift": 50,
+            "flagged": 150,
+            "frauds_caught": 55,
+            "frauds_total": 84,
+            "precision": 0.36666666666666664,
+            "recall": 0.6547619047619048,
+            "recall_ci95": [
+              0.5483359511039806,
+              0.7476513715313083
+            ]
+          },
+          {
+            "capacity_per_shift": 100,
+            "flagged": 300,
+            "frauds_caught": 59,
+            "frauds_total": 84,
+            "precision": 0.19666666666666666,
+            "recall": 0.7023809523809523,
+            "recall_ci95": [
+              0.5975071368472344,
+              0.7895532081373742
+            ]
+          }
+        ]
+      },
+      "lgbm": {
+        "label": "LightGBM (trained on labels)",
+        "average_precision": 0.8302021601429139,
+        "queues": [
+          {
+            "capacity_per_shift": 10,
+            "flagged": 30,
+            "frauds_caught": 28,
+            "frauds_total": 84,
+            "precision": 0.9333333333333333,
+            "recall": 0.3333333333333333,
+            "recall_ci95": [
+              0.24177064973177226,
+              0.4394737720456087
+            ]
+          },
+          {
+            "capacity_per_shift": 25,
+            "flagged": 75,
+            "frauds_caught": 57,
+            "frauds_total": 84,
+            "precision": 0.76,
+            "recall": 0.6785714285714286,
+            "recall_ci95": [
+              0.5727836073115733,
+              0.7687402264983756
+            ]
+          },
+          {
+            "capacity_per_shift": 50,
+            "flagged": 150,
+            "frauds_caught": 76,
+            "frauds_total": 84,
+            "precision": 0.5066666666666667,
+            "recall": 0.9047619047619048,
+            "recall_ci95": [
+              0.8231718131587017,
+              0.9509488768105155
+            ]
+          },
+          {
+            "capacity_per_shift": 100,
+            "flagged": 300,
+            "frauds_caught": 77,
+            "frauds_total": 84,
+            "precision": 0.25666666666666665,
+            "recall": 0.9166666666666666,
+            "recall_ci95": [
+              0.8378409753848757,
+              0.9590479701716714
+            ]
+          }
+        ]
+      },
+      "combined": {
+        "label": "Rank average of isolation forest and LightGBM",
+        "average_precision": 0.781944009370079,
+        "queues": [
+          {
+            "capacity_per_shift": 10,
+            "flagged": 30,
+            "frauds_caught": 24,
+            "frauds_total": 84,
+            "precision": 0.8,
+            "recall": 0.2857142857142857,
+            "recall_ci95": [
+              0.20014898610655452,
+              0.3900224133215068
+            ]
+          },
+          {
+            "capacity_per_shift": 25,
+            "flagged": 75,
+            "frauds_caught": 46,
+            "frauds_total": 84,
+            "precision": 0.6133333333333333,
+            "recall": 0.5476190476190477,
+            "recall_ci95": [
+              0.44142846686988807,
+              0.6496445554794317
+            ]
+          },
+          {
+            "capacity_per_shift": 50,
+            "flagged": 150,
+            "frauds_caught": 65,
+            "frauds_total": 84,
+            "precision": 0.43333333333333335,
+            "recall": 0.7738095238095238,
+            "recall_ci95": [
+              0.6735289274916636,
+              0.8501409510169247
+            ]
+          },
+          {
+            "capacity_per_shift": 100,
+            "flagged": 300,
+            "frauds_caught": 75,
+            "frauds_total": 84,
+            "precision": 0.25,
+            "recall": 0.8928571428571429,
+            "recall_ci95": [
+              0.8087519975771198,
+              0.9426004368047676
+            ]
+          }
+        ]
+      },
+      "combined3": {
+        "label": "Rank average of isolation forest, ECOD and LightGBM",
+        "average_precision": 0.7605291003819294,
+        "queues": [
+          {
+            "capacity_per_shift": 10,
+            "flagged": 30,
+            "frauds_caught": 23,
+            "frauds_total": 84,
+            "precision": 0.7666666666666667,
+            "recall": 0.27380952380952384,
+            "recall_ci95": [
+              0.18992693848374492,
+              0.3774762053569865
+            ]
+          },
+          {
+            "capacity_per_shift": 25,
+            "flagged": 75,
+            "frauds_caught": 45,
+            "frauds_total": 84,
+            "precision": 0.6,
+            "recall": 0.5357142857142857,
+            "recall_ci95": [
+              0.42984527122776917,
+              0.6384594955342207
+            ]
+          },
+          {
+            "capacity_per_shift": 50,
+            "flagged": 150,
+            "frauds_caught": 64,
+            "frauds_total": 84,
+            "precision": 0.4266666666666667,
+            "recall": 0.7619047619047619,
+            "recall_ci95": [
+              0.6606473307381485,
+              0.8402542921831097
+            ]
+          },
+          {
+            "capacity_per_shift": 100,
+            "flagged": 300,
+            "frauds_caught": 74,
+            "frauds_total": 84,
+            "precision": 0.24666666666666667,
+            "recall": 0.8809523809523809,
+            "recall_ci95": [
+              0.7945489613310683,
+              0.9340352174634889
+            ]
+          }
+        ]
+      },
+      "reserve": {
+        "label": "LightGBM queue with 10% of places kept for the isolation forest's top picks",
+        "average_precision": null,
+        "queues": [
+          {
+            "capacity_per_shift": 10,
+            "flagged": 30,
+            "frauds_caught": 26,
+            "frauds_total": 84,
+            "precision": 0.8666666666666667,
+            "recall": 0.30952380952380953,
+            "recall_ci95": [
+              0.22081781137605916,
+              0.4148900992266621
+            ]
+          },
+          {
+            "capacity_per_shift": 25,
+            "flagged": 75,
+            "frauds_caught": 57,
+            "frauds_total": 84,
+            "precision": 0.76,
+            "recall": 0.6785714285714286,
+            "recall_ci95": [
+              0.5727836073115733,
+              0.7687402264983756
+            ]
+          },
+          {
+            "capacity_per_shift": 50,
+            "flagged": 150,
+            "frauds_caught": 76,
+            "frauds_total": 84,
+            "precision": 0.5066666666666667,
+            "recall": 0.9047619047619048,
+            "recall_ci95": [
+              0.8231718131587017,
+              0.9509488768105155
+            ]
+          },
+          {
+            "capacity_per_shift": 100,
+            "flagged": 300,
+            "frauds_caught": 77,
+            "frauds_total": 84,
+            "precision": 0.25666666666666665,
+            "recall": 0.9166666666666666,
+            "recall_ci95": [
+              0.8378409753848757,
+              0.9590479701716714
+            ]
+          }
+        ]
+      }
+    },
+    "per_shift": [
+      {
+        "shift": 6,
+        "hours": [
+          26,
+          28.0
+        ],
+        "transactions": 3423,
+        "frauds": 40,
+        "caught": {
+          "iforest": 38,
+          "lgbm": 38,
+          "combined": 38
+        }
+      },
+      {
+        "shift": 7,
+        "hours": [
+          28.0,
+          32.0
+        ],
+        "transactions": 8581,
+        "frauds": 23,
+        "caught": {
+          "iforest": 13,
+          "lgbm": 20,
+          "combined": 20
+        }
+      },
+      {
+        "shift": 8,
+        "hours": [
+          32.0,
+          36.0
+        ],
+        "transactions": 29706,
+        "frauds": 21,
+        "caught": {
+          "iforest": 1,
+          "lgbm": 18,
+          "combined": 7
+        }
+      }
+    ]
+  },
+  "test": {
+    "transactions": 92576,
+    "frauds": 115,
+    "shifts": 3,
+    "random_expected_precision": 0.0012422226062910474,
+    "scorers": {
+      "amount": {
+        "label": "Amount rule (largest amounts first)",
+        "average_precision": 0.0017174236011582899,
+        "queues": [
+          {
+            "capacity_per_shift": 10,
+            "flagged": 30,
+            "frauds_caught": 0,
+            "frauds_total": 115,
+            "precision": 0.0,
+            "recall": 0.0,
+            "recall_ci95": [
+              0.0,
+              0.03232538101136302
+            ]
+          },
+          {
+            "capacity_per_shift": 25,
+            "flagged": 75,
+            "frauds_caught": 0,
+            "frauds_total": 115,
+            "precision": 0.0,
+            "recall": 0.0,
+            "recall_ci95": [
+              0.0,
+              0.03232538101136302
+            ]
+          },
+          {
+            "capacity_per_shift": 50,
+            "flagged": 150,
+            "frauds_caught": 0,
+            "frauds_total": 115,
+            "precision": 0.0,
+            "recall": 0.0,
+            "recall_ci95": [
+              0.0,
+              0.03232538101136302
+            ]
+          },
+          {
+            "capacity_per_shift": 100,
+            "flagged": 300,
+            "frauds_caught": 0,
+            "frauds_total": 115,
+            "precision": 0.0,
+            "recall": 0.0,
+            "recall_ci95": [
+              0.0,
+              0.03232538101136302
+            ]
+          }
+        ]
+      },
+      "iforest": {
+        "label": "Isolation forest (no labels)",
+        "average_precision": 0.03725797225830854,
+        "queues": [
+          {
+            "capacity_per_shift": 10,
+            "flagged": 30,
+            "frauds_caught": 0,
+            "frauds_total": 115,
+            "precision": 0.0,
+            "recall": 0.0,
+            "recall_ci95": [
+              0.0,
+              0.03232538101136302
+            ]
+          },
+          {
+            "capacity_per_shift": 25,
+            "flagged": 75,
+            "frauds_caught": 0,
+            "frauds_total": 115,
+            "precision": 0.0,
+            "recall": 0.0,
+            "recall_ci95": [
+              0.0,
+              0.03232538101136302
+            ]
+          },
+          {
+            "capacity_per_shift": 50,
+            "flagged": 150,
+            "frauds_caught": 1,
+            "frauds_total": 115,
+            "precision": 0.006666666666666667,
+            "recall": 0.008695652173913044,
+            "recall_ci95": [
+              0.0015366093523631642,
+              0.047617895467497895
+            ]
+          },
+          {
+            "capacity_per_shift": 100,
+            "flagged": 300,
+            "frauds_caught": 7,
+            "frauds_total": 115,
+            "precision": 0.023333333333333334,
+            "recall": 0.06086956521739131,
+            "recall_ci95": [
+              0.02979473672148799,
+              0.12033451094936126
+            ]
+          }
+        ]
+      },
+      "iforest_pca": {
+        "label": "Isolation forest on the 28 components only (no labels)",
+        "average_precision": 0.03457441820512053,
+        "queues": [
+          {
+            "capacity_per_shift": 10,
+            "flagged": 30,
+            "frauds_caught": 0,
+            "frauds_total": 115,
+            "precision": 0.0,
+            "recall": 0.0,
+            "recall_ci95": [
+              0.0,
+              0.03232538101136302
+            ]
+          },
+          {
+            "capacity_per_shift": 25,
+            "flagged": 75,
+            "frauds_caught": 0,
+            "frauds_total": 115,
+            "precision": 0.0,
+            "recall": 0.0,
+            "recall_ci95": [
+              0.0,
+              0.03232538101136302
+            ]
+          },
+          {
+            "capacity_per_shift": 50,
+            "flagged": 150,
+            "frauds_caught": 2,
+            "frauds_total": 115,
+            "precision": 0.013333333333333334,
+            "recall": 0.017391304347826087,
+            "recall_ci95": [
+              0.0047822521467075566,
+              0.06120137648165153
+            ]
+          },
+          {
+            "capacity_per_shift": 100,
+            "flagged": 300,
+            "frauds_caught": 6,
+            "frauds_total": 115,
+            "precision": 0.02,
+            "recall": 0.05217391304347826,
+            "recall_ci95": [
+              0.024128220145076713,
+              0.1091719037172745
+            ]
+          }
+        ]
+      },
+      "ecod": {
+        "label": "ECOD (no labels)",
+        "average_precision": 0.05831153279190146,
+        "queues": [
+          {
+            "capacity_per_shift": 10,
+            "flagged": 30,
+            "frauds_caught": 0,
+            "frauds_total": 115,
+            "precision": 0.0,
+            "recall": 0.0,
+            "recall_ci95": [
+              0.0,
+              0.03232538101136302
+            ]
+          },
+          {
+            "capacity_per_shift": 25,
+            "flagged": 75,
+            "frauds_caught": 0,
+            "frauds_total": 115,
+            "precision": 0.0,
+            "recall": 0.0,
+            "recall_ci95": [
+              0.0,
+              0.03232538101136302
+            ]
+          },
+          {
+            "capacity_per_shift": 50,
+            "flagged": 150,
+            "frauds_caught": 2,
+            "frauds_total": 115,
+            "precision": 0.013333333333333334,
+            "recall": 0.017391304347826087,
+            "recall_ci95": [
+              0.0047822521467075566,
+              0.06120137648165153
+            ]
+          },
+          {
+            "capacity_per_shift": 100,
+            "flagged": 300,
+            "frauds_caught": 27,
+            "frauds_total": 115,
+            "precision": 0.09,
+            "recall": 0.23478260869565218,
+            "recall_ci95": [
+              0.16666772679875813,
+              0.32004399704205183
+            ]
+          }
+        ]
+      },
+      "lgbm": {
+        "label": "LightGBM (trained on labels)",
+        "average_precision": 0.7808462904245421,
+        "queues": [
+          {
+            "capacity_per_shift": 10,
+            "flagged": 30,
+            "frauds_caught": 30,
+            "frauds_total": 115,
+            "precision": 1.0,
+            "recall": 0.2608695652173913,
+            "recall_ci95": [
+              0.18927348744454847,
+              0.34792560782175547
+            ]
+          },
+          {
+            "capacity_per_shift": 25,
+            "flagged": 75,
+            "frauds_caught": 63,
+            "frauds_total": 115,
+            "precision": 0.84,
+            "recall": 0.5478260869565217,
+            "recall_ci95": [
+              0.4567826246113187,
+              0.6357775563354204
+            ]
+          },
+          {
+            "capacity_per_shift": 50,
+            "flagged": 150,
+            "frauds_caught": 87,
+            "frauds_total": 115,
+            "precision": 0.58,
+            "recall": 0.7565217391304347,
+            "recall_ci95": [
+              0.6706216825244925,
+              0.8258374698261993
+            ]
+          },
+          {
+            "capacity_per_shift": 100,
+            "flagged": 300,
+            "frauds_caught": 92,
+            "frauds_total": 115,
+            "precision": 0.30666666666666664,
+            "recall": 0.8,
+            "recall_ci95": [
+              0.7177344541772501,
+              0.8628703172159322
+            ]
+          }
+        ]
+      },
+      "combined": {
+        "label": "Rank average of isolation forest and LightGBM",
+        "average_precision": 0.4102244064693721,
+        "queues": [
+          {
+            "capacity_per_shift": 10,
+            "flagged": 30,
+            "frauds_caught": 18,
+            "frauds_total": 115,
+            "precision": 0.6,
+            "recall": 0.1565217391304348,
+            "recall_ci95": [
+              0.10136047320528253,
+              0.23388913635904512
+            ]
+          },
+          {
+            "capacity_per_shift": 25,
+            "flagged": 75,
+            "frauds_caught": 42,
+            "frauds_total": 115,
+            "precision": 0.56,
+            "recall": 0.3652173913043478,
+            "recall_ci95": [
+              0.2828961872167794,
+              0.456252393751501
+            ]
+          },
+          {
+            "capacity_per_shift": 50,
+            "flagged": 150,
+            "frauds_caught": 60,
+            "frauds_total": 115,
+            "precision": 0.4,
+            "recall": 0.5217391304347826,
+            "recall_ci95": [
+              0.4312223611420244,
+              0.6108504483792206
+            ]
+          },
+          {
+            "capacity_per_shift": 100,
+            "flagged": 300,
+            "frauds_caught": 85,
+            "frauds_total": 115,
+            "precision": 0.2833333333333333,
+            "recall": 0.7391304347826086,
+            "recall_ci95": [
+              0.6520743921782444,
+              0.8107265125554515
+            ]
+          }
+        ]
+      },
+      "combined3": {
+        "label": "Rank average of isolation forest, ECOD and LightGBM",
+        "average_precision": 0.33414824091469353,
+        "queues": [
+          {
+            "capacity_per_shift": 10,
+            "flagged": 30,
+            "frauds_caught": 14,
+            "frauds_total": 115,
+            "precision": 0.4666666666666667,
+            "recall": 0.12173913043478261,
+            "recall_ci95": [
+              0.07391909135929693,
+              0.1940140229710386
+            ]
+          },
+          {
+            "capacity_per_shift": 25,
+            "flagged": 75,
+            "frauds_caught": 36,
+            "frauds_total": 115,
+            "precision": 0.48,
+            "recall": 0.3130434782608696,
+            "recall_ci95": [
+              0.23549261447616676,
+              0.40268122364112546
+            ]
+          },
+          {
+            "capacity_per_shift": 50,
+            "flagged": 150,
+            "frauds_caught": 55,
+            "frauds_total": 115,
+            "precision": 0.36666666666666664,
+            "recall": 0.4782608695652174,
+            "recall_ci95": [
+              0.38914955162077935,
+              0.5687776388579755
+            ]
+          },
+          {
+            "capacity_per_shift": 100,
+            "flagged": 300,
+            "frauds_caught": 80,
+            "frauds_total": 115,
+            "precision": 0.26666666666666666,
+            "recall": 0.6956521739130435,
+            "recall_ci95": [
+              0.6063581502972062,
+              0.7722971353939996
+            ]
+          }
+        ]
+      },
+      "reserve": {
+        "label": "LightGBM queue with 10% of places kept for the isolation forest's top picks",
+        "average_precision": null,
+        "queues": [
+          {
+            "capacity_per_shift": 10,
+            "flagged": 30,
+            "frauds_caught": 27,
+            "frauds_total": 115,
+            "precision": 0.9,
+            "recall": 0.23478260869565218,
+            "recall_ci95": [
+              0.16666772679875813,
+              0.32004399704205183
+            ]
+          },
+          {
+            "capacity_per_shift": 25,
+            "flagged": 75,
+            "frauds_caught": 58,
+            "frauds_total": 115,
+            "precision": 0.7733333333333333,
+            "recall": 0.5043478260869565,
+            "recall_ci95": [
+              0.4143142670969196,
+              0.5941002948073295
+            ]
+          },
+          {
+            "capacity_per_shift": 50,
+            "flagged": 150,
+            "frauds_caught": 85,
+            "frauds_total": 115,
+            "precision": 0.5666666666666667,
+            "recall": 0.7391304347826086,
+            "recall_ci95": [
+              0.6520743921782444,
+              0.8107265125554515
+            ]
+          },
+          {
+            "capacity_per_shift": 100,
+            "flagged": 300,
+            "frauds_caught": 91,
+            "frauds_total": 115,
+            "precision": 0.30333333333333334,
+            "recall": 0.7913043478260869,
+            "recall_ci95": [
+              0.7082200439609929,
+              0.8555556036236911
+            ]
+          }
+        ]
+      }
+    },
+    "per_shift": [
+      {
+        "shift": 9,
+        "hours": [
+          36.0,
+          40.0
+        ],
+        "transactions": 32634,
+        "frauds": 38,
+        "caught": {
+          "iforest": 0,
+          "lgbm": 29,
+          "combined": 17
+        }
+      },
+      {
+        "shift": 10,
+        "hours": [
+          40.0,
+          44.0
+        ],
+        "transactions": 33038,
+        "frauds": 55,
+        "caught": {
+          "iforest": 0,
+          "lgbm": 42,
+          "combined": 33
+        }
+      },
+      {
+        "shift": 11,
+        "hours": [
+          44.0,
+          48.0
+        ],
+        "transactions": 26904,
+        "frauds": 22,
+        "caught": {
+          "iforest": 1,
+          "lgbm": 16,
+          "combined": 10
+        }
+      }
+    ]
+  },
+  "overlap_test": [
+    {
+      "pair": [
+        "iforest",
+        "lgbm"
+      ],
+      "capacity_per_shift": 50,
+      "both": 1,
+      "only_first": 0,
+      "only_second": 86,
+      "neither": 28
+    },
+    {
+      "pair": [
+        "ecod",
+        "lgbm"
+      ],
+      "capacity_per_shift": 50,
+      "both": 2,
+      "only_first": 0,
+      "only_second": 85,
+      "neither": 28
+    }
+  ],
+  "environment": {
+    "python": "3.12.16",
+    "machine": "arm64",
+    "threads": 4,
+    "smoke": false,
+    "packages": {
+      "scikit-learn": "1.9.1",
+      "lightgbm": "4.7.0",
+      "pyod": "3.6.9",
+      "numpy": "2.5.5",
+      "pandas": "3.1.2"
+    }
+  }
+}
