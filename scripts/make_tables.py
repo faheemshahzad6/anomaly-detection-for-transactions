@@ -12,8 +12,8 @@ import sys
 
 from anomaly_detection_for_transactions.run import ROOT, read_json
 
-ORDER = ["amount", "iforest", "ecod", "lgbm", "combined", "combined3"]
-CURVE = ["amount", "iforest", "lgbm", "combined"]
+ORDER = ["amount", "iforest", "iforest_pca", "ecod", "lgbm", "combined", "combined3", "reserve"]
+CURVE = ["amount", "iforest", "lgbm", "combined", "reserve"]
 
 
 def pct(x: float) -> str:
@@ -39,7 +39,8 @@ def period_table(period: dict, cap: int, shift_h: float) -> str:
         s, m = period["scorers"][n], q[n]
         lo, hi = m["recall_ci95"]
         rows.append([s["label"], (f"**{m['frauds_caught']} of {m['frauds_total']}** ({pct(m['recall'])}, "
-                     f"{pct(lo)} to {pct(hi)})"), pct(m["precision"]), f"{s['average_precision']:.3f}"])
+                     f"{pct(lo)} to {pct(hi)})"), pct(m["precision"]),
+                     "not a single score" if s["average_precision"] is None else f"{s['average_precision']:.3f}"])
     head = ["Scorer", f"Frauds caught by a queue of {cap} per {shift_h:g}-hour shift (recall, 95% interval)",
             "Share of the queue that is fraud (precision)", "Average precision over the whole period"]
     return table(head, rows)
@@ -67,6 +68,14 @@ def overlap_lines(e: dict) -> str:
     return table(head, rows)
 
 
+def shift_table(period: dict, cap: int) -> str:
+    rows = [[f"hour {r['hours'][0]:g} to {r['hours'][1]:g}", f"{r['transactions']:,}", str(r["frauds"]),
+             str(r["caught"]["iforest"]), str(r["caught"]["lgbm"]), str(r["caught"]["combined"])]
+            for r in period["per_shift"]]
+    return table(["Shift", "Transactions", "Frauds", f"Caught by isolation forest (top {cap})",
+                  f"Caught by LightGBM (top {cap})", f"Caught by rank average (top {cap})"], rows)
+
+
 def split_table(d: dict, t: dict) -> str:
     rows = []
     for name, label in [("train", "Training"), ("valid", "Validation"), ("test", "Test")]:
@@ -83,6 +92,11 @@ def examples_block(x: dict) -> str:
                    f"(hour {ex['hours_since_start']:g}); actually **{ex['actual']}**.")
         for r in ex["reasons"]:
             out.append(f"  - {r['sentence']}")
+    c = x["top3_feature_counts"]
+    top = ", ".join(f"{f} {n} times" for f, n in list(c["counts"].items())[:5])
+    out.append("")
+    out.append(f"Across all {c['flagged']} transactions in the test queue, the features that appear most often among "
+               f"the top three reasons are {top}.")
     return "\n".join(out)
 
 
@@ -98,11 +112,12 @@ def build() -> dict[str, str]:
         f"On the held-out test period ({test['transactions']:,} transactions over the last "
         f"{test_hours:g} hours of the two days, "
         f"{test['frauds']} of them fraud), a review queue of {cap} per {shift_h:g}-hour shift ({total} in all) "
-        f"filled by the isolation forest alone catches {q['iforest']['frauds_caught']} frauds "
+        f"filled by the isolation forest alone catches {q['iforest']['frauds_caught']} of them "
         f"({pct(q['iforest']['recall'])}). Filled by the supervised LightGBM model it catches "
         f"{q['lgbm']['frauds_caught']} ({pct(q['lgbm']['recall'])}), and by the rank average of the two "
         f"{q['combined']['frauds_caught']} ({pct(q['combined']['recall'])}). Largest amounts first catches "
-        f"{q['amount']['frauds_caught']}."
+        f"{q['amount']['frauds_caught']}, and a random pick would catch about "
+        f"{test['random_expected_precision'] * total:.1f}."
     )
     results = "\n\n".join([
         period_table(test, cap, shift_h),
@@ -115,6 +130,9 @@ def build() -> dict[str, str]:
         ("The validation period, measured the same way. LightGBM's stopping point was chosen on this period, so "
         "its numbers here are slightly flattering; the test period above was not used for any choice."),
         period_table(valid, cap, shift_h),
+        ("Shift by shift, validation and test periods together, with the queue of each shift scored on its own. "
+         "The first validation shift starts at hour 26, so it covers only two hours."),
+        shift_table({"per_shift": valid["per_shift"] + test["per_shift"]}, cap),
         (f"The periods. The split is by time: every model is fitted on the first {d['split_hours']['train_end']:g} "
         "hours and judged on later hours."),
         split_table(d, t),

@@ -8,6 +8,7 @@ from anomaly_detection_for_transactions.queue import (
     queue_metrics,
     rank_average,
     select_top_k,
+    select_with_reserve,
     wilson,
 )
 from anomaly_detection_for_transactions.reasons import describe_position, reasons_for, sentence
@@ -103,3 +104,10 @@ def test_load_arff(tmp_path):
     p.write_text(header + row + row)
     df = load_arff(p)
     assert df.shape == (2, 31) and df["Class"].tolist() == [1, 1]
+
+
+def test_select_with_reserve_keeps_places_for_the_second_score():
+    primary = np.array([0.9, 0.8, 0.7, 0.1, 0.2])
+    secondary = np.array([0.0, 0.0, 0.0, 0.0, 1.0])
+    chosen = select_with_reserve(primary, secondary, np.zeros(5), k=3, reserve_share=0.1)
+    assert list(chosen) == [True, True, False, False, True]

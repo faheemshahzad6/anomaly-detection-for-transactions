@@ -23,16 +23,19 @@ from anomaly_detection_for_transactions.run import (
 SCORERS = {
     "amount": "Amount rule (largest amounts first)",
     "iforest": "Isolation forest (no labels)",
+    "iforest_pca": "Isolation forest on the 28 components only (no labels)",
     "ecod": "ECOD (no labels)",
     "lgbm": "LightGBM (trained on labels)",
     "combined": "Rank average of isolation forest and LightGBM",
     "combined3": "Rank average of isolation forest, ECOD and LightGBM",
 }
+RESERVE_SHARE = 0.1
+RESERVE_LABEL = "LightGBM queue with 10% of places kept for the isolation forest's top picks"
 
 
 def load_scores() -> dict[str, dict[str, np.ndarray]]:
     raw = {}
-    for name in ("amount", "iforest", "ecod", "lgbm"):
+    for name in ("amount", "iforest", "iforest_pca", "ecod", "lgbm"):
         with np.load(WORK / f"scores_{name}.npz") as z:
             raw[name] = {"valid": z["valid"], "test": z["test"]}
     # Each score becomes its percentile among the validation scores (no labels used), so they share a scale.
@@ -54,7 +57,30 @@ def period_metrics(df: pd.DataFrame, scores: dict[str, np.ndarray]) -> dict:
             "average_precision": queue.average_precision(y, s),
             "queues": [queue.queue_metrics(y, s, shifts, k) for k in CAPACITIES],
         }
+    out["scorers"]["reserve"] = {
+        "label": RESERVE_LABEL,
+        "average_precision": None,
+        "queues": [queue.mask_metrics(y, queue.select_with_reserve(scores["lgbm"], scores["iforest"], shifts, k,
+                                                                    RESERVE_SHARE), k) for k in CAPACITIES],
+    }
+    out["per_shift"] = per_shift(df, scores)
     return out
+
+
+def per_shift(df: pd.DataFrame, scores: dict[str, np.ndarray]) -> list[dict]:
+    y = df["Class"].to_numpy()
+    shifts = shift_ids(df["Time"].to_numpy(), SHIFT_HOURS)
+    rows = []
+    for g in np.unique(shifts):
+        m = shifts == g
+        row = {"shift": int(g), "hours": [max(float(g * SHIFT_HOURS), round(float(df["Time"].min()) / 3600)),
+                                         float((g + 1) * SHIFT_HOURS)],
+               "transactions": int(m.sum()), "frauds": int(y[m].sum()), "caught": {}}
+        for name in ("iforest", "lgbm", "combined"):
+            chosen = queue.select_top_k(scores[name][m], np.zeros(int(m.sum())), MAIN_CAPACITY)
+            row["caught"][name] = int(y[m][chosen].sum())
+        rows.append(row)
+    return rows
 
 
 def overlap(df: pd.DataFrame, scores: dict[str, np.ndarray], a: str, b: str, k: int) -> dict:
@@ -95,6 +121,20 @@ def examples(train: pd.DataFrame, test: pd.DataFrame, combined: np.ndarray) -> l
     return out
 
 
+def reason_counts(test: pd.DataFrame, combined: np.ndarray) -> dict:
+    """How often each feature is among the top three raising contributions, across the whole test queue."""
+    model_dir = WORK if SMOKE else ROOT / "models"
+    booster = lgb.Booster(model_file=str(model_dir / "lgbm.txt"))
+    chosen = queue.select_top_k(combined, shift_ids(test["Time"].to_numpy(), SHIFT_HOURS), MAIN_CAPACITY)
+    contrib = models.lgbm_contributions(booster, test[chosen][FEATURES])[:, : len(FEATURES)]
+    counts: dict[str, int] = {}
+    for row in contrib:
+        for i in np.argsort(-row)[:3]:
+            if row[i] > 0:
+                counts[FEATURES[i]] = counts.get(FEATURES[i], 0) + 1
+    return {"flagged": int(chosen.sum()), "counts": dict(sorted(counts.items(), key=lambda kv: -kv[1]))}
+
+
 def main() -> None:
     train = pd.read_pickle(WORK / "train.pkl")
     valid = pd.read_pickle(WORK / "valid.pkl")
@@ -112,10 +152,12 @@ def main() -> None:
     }
     write_json("eval.json", result)
     write_json("reason_examples.json", {"capacity_per_shift": MAIN_CAPACITY, "queue": "combined",
-                                        "examples": examples(train, test, scores["combined"]["test"])})
+                                        "examples": examples(train, test, scores["combined"]["test"]),
+                                        "top3_feature_counts": reason_counts(test, scores["combined"]["test"])})
     for n, s in result["test"]["scorers"].items():
         q = next(q for q in s["queues"] if q["capacity_per_shift"] == MAIN_CAPACITY)
-        print(f"{n:10s} AP {s['average_precision']:.3f}  caught {q['frauds_caught']}/{q['frauds_total']}"
+        ap = "-" if s["average_precision"] is None else f"{s['average_precision']:.3f}"
+        print(f"{n:11s} AP {ap}  caught {q['frauds_caught']}/{q['frauds_total']}"
               f"  precision {q['precision']:.3f}")
 
 

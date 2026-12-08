@@ -11,7 +11,7 @@ import numpy as np
 import pandas as pd
 
 from anomaly_detection_for_transactions import models
-from anomaly_detection_for_transactions.data import FEATURES
+from anomaly_detection_for_transactions.data import FEATURES, PCA_COLUMNS
 from anomaly_detection_for_transactions.run import THREADS, WORK, environment, write_json
 
 
@@ -28,6 +28,11 @@ def main() -> None:
     np.savez(WORK / "scores_iforest.npz", valid=models.isolation_forest_score(forest, valid[FEATURES]),
              test=models.isolation_forest_score(forest, test[FEATURES]))
     timings["isolation_forest_fit_and_score_s"] = round(time.time() - t0, 1)
+
+    # Variation added after the test result: the same forest on the 28 components only.
+    forest_pca = models.fit_isolation_forest(train[PCA_COLUMNS], THREADS)
+    np.savez(WORK / "scores_iforest_pca.npz", valid=models.isolation_forest_score(forest_pca, valid[PCA_COLUMNS]),
+             test=models.isolation_forest_score(forest_pca, test[PCA_COLUMNS]))
 
     t0 = time.time()
     ecod = models.fit_ecod(train[FEATURES], THREADS)
