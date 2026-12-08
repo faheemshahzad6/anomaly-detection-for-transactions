@@ -19,3 +19,4 @@ __pycache__/
 data/
 models/
 results/runs/
+*.npz
