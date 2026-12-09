@@ -1,5 +1,7 @@
 # Transaction anomaly detection with a fixed review capacity
 
+Built and measured by [Coreferent](https://www.coreferent.com): how many card frauds a supervised model and an unsupervised one catch with a fixed number of reviews. Write-up: [coreferent.com/work/anomaly-detection-for-transactions](https://www.coreferent.com/work/anomaly-detection-for-transactions). Every result we have measured: [coreferent.com/results](https://www.coreferent.com/results).
+
 This repository ranks card transactions for a review team that can check only a fixed number each
 shift, and gives each flagged transaction its reasons as short sentences. It compares two kinds
 of scorer on the same time-ordered test period: unsupervised models that need no labels (an
